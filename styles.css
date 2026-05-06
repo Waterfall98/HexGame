@@ -1,0 +1,467 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #eee;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Header */
+.header {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px 20px;
+    text-align: center;
+    border-bottom: 3px solid #e94560;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.header h1 {
+    font-size: 2.5em;
+    color: #e94560;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #aaa;
+    font-size: 1.1em;
+}
+
+/* Game Container - Three Column Layout */
+.game-container {
+    display: grid;
+    grid-template-columns: 300px 1fr 350px;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1800px;
+    margin: 0 auto;
+    height: calc(100vh - 100px);
+}
+
+/* Panels */
+.left-panel,
+.right-panel {
+    background: rgba(15, 52, 96, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    overflow-y: auto;
+    border: 1px solid rgba(233, 69, 96, 0.3);
+}
+
+/* Player Cards */
+.player-cards {
+    margin-bottom: 20px;
+}
+
+.player-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border-left: 4px solid #666;
+    transition: all 0.3s;
+}
+
+.player-card.active {
+    background: rgba(233, 69, 96, 0.3);
+    border-left-color: #e94560;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(233, 69, 96, 0.4);
+}
+
+.player-card .player-name {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.player-card .player-hexes {
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+/* Game Board */
+.game-board-container {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border: 2px solid rgba(233, 69, 96, 0.3);
+    overflow: hidden;
+}
+
+#gameCanvas {
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    /* Fixed: Better responsive sizing */
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Hex Info Popup */
+.hex-info {
+    position: absolute;
+    background: rgba(15, 52, 96, 0.95);
+    border: 2px solid #e94560;
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 200px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.hex-info h4 {
+    color: #e94560;
+    margin-bottom: 10px;
+}
+
+/* Current Player Info */
+.current-player-info {
+    background: rgba(233, 69, 96, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 2px solid #e94560;
+}
+
+#currentPlayerName {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #e94560;
+}
+
+#currentPlayerResources {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.resource-item {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+/* Actions */
+.actions {
+    margin-bottom: 20px;
+}
+
+.actions h3 {
+    color: #f39c12;
+    margin-bottom: 15px;
+}
+
+.action-btn {
+    width: 100%;
+    background: rgba(233, 69, 96, 0.3);
+    border: 2px solid #e94560;
+    color: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    font-size: 1em;
+}
+
+.action-btn span {
+    display: block;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.action-btn small {
+    display: block;
+    color: #aaa;
+    font-size: 0.85em;
+}
+
+.action-btn:hover:not(:disabled) {
+    background: rgba(233, 69, 96, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(233, 69, 96, 0.4);
+}
+
+.action-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.action-btn.primary {
+    background: rgba(15, 52, 96, 0.6);
+    border-color: #0f3460;
+}
+
+.action-btn.primary:hover:not(:disabled) {
+    background: rgba(15, 52, 96, 0.8);
+}
+
+.action-btn.large {
+    padding: 20px;
+    font-size: 1.2em;
+}
+
+/* Game Info & Instructions */
+.game-info,
+.instructions,
+.owned-hexes {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.game-info h3,
+.instructions h3,
+.owned-hexes h3 {
+    color: #f39c12;
+    margin-bottom: 10px;
+}
+
+.instructions ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.instructions li {
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+    font-size: 0.95em;
+}
+
+.instructions li:before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    color: #e94560;
+}
+
+/* Owned Hexes List */
+#ownedHexList {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.owned-hex-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+/* Message Overlay */
+.message-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.message-content {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+    padding: 40px;
+    border-radius: 15px;
+    border: 3px solid #e94560;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.message-content h2 {
+    color: #e94560;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.message-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    white-space: pre-wrap;
+}
+
+/* Setup Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+    padding: 50px;
+    border-radius: 15px;
+    border: 3px solid #e94560;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+}
+
+.modal-content h2 {
+    color: #e94560;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.setup-option {
+    margin-bottom: 25px;
+}
+
+.setup-option label {
+    display: block;
+    color: #f39c12;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.setup-option select {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    border: 2px solid #e94560;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    cursor: pointer;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e94560;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff5577;
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+    .game-container {
+        grid-template-columns: 280px 1fr 320px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .game-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        height: auto;
+    }
+
+    .left-panel,
+    .right-panel {
+        max-height: 400px;
+    }
+
+    #gameCanvas {
+        max-width: 100%;
+        height: auto;
+        max-height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    #currentPlayerResources {
+        grid-template-columns: 1fr;
+    }
+
+    .game-container {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .left-panel,
+    .right-panel {
+        padding: 15px;
+    }
+
+    .game-board-container {
+        padding: 10px;
+    }
+
+    #gameCanvas {
+        max-height: 400px;
+    }
+
+    .modal-content {
+        padding: 30px;
+    }
+
+    .message-content {
+        padding: 30px;
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    .header p {
+        font-size: 0.9em;
+    }
+
+    #gameCanvas {
+        max-height: 300px;
+    }
+
+    .action-btn {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+
+    .action-btn span {
+        font-size: 1em;
+    }
+
+    .action-btn small {
+        font-size: 0.75em;
+    }
+}
